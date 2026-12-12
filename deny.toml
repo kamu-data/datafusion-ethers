@@ -17,6 +17,7 @@ skip-tree = [
     { name = "hashbrown" },
     { name = "itertools" },
     { name = "num-bigint" },
+    { name = "parking_lot" },
     { name = "phf" },
     { name = "rand" },
     { name = "webpki-roots" },  # TODO: Waiting for v1 upgrade to propagate
@@ -52,7 +53,7 @@ yanked = "deny"
 unused-ignored-advisory = "deny"
 
 ignore = [
-    # paste (via datafusion-common)
-    # https://rustsec.org/advisories/RUSTSEC-2024-0436
-    "RUSTSEC-2024-0436",
+    # crypto-bigint (via elliptic-curve)
+    # https://rustsec.org/advisories/RUSTSEC-2026-0387
+    "RUSTSEC-2026-0387",
 ]

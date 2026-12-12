@@ -318,7 +318,7 @@ impl TableProvider for EthLogsTable {
     async fn scan(
         &self,
         state: &dyn Session,
-        mut projection: Option<&Vec<usize>>,
+        mut projection: Option<&[usize]>,
         filters: &[Expr],
         limit: Option<usize>,
     ) -> datafusion::error::Result<Arc<dyn ExecutionPlan>> {
@@ -370,7 +370,7 @@ impl TableProvider for EthLogsTable {
         Ok(Arc::new(EthGetLogs::new(
             self.rpc_client.clone(),
             schema,
-            projection.cloned(),
+            projection.map(Vec::from),
             filter,
             config.stream_options(),
             limit,
